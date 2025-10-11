@@ -1,157 +1,140 @@
-
-import React, { useEffect, useRef } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  Animated,
-  Dimensions,
-} from 'react-native';
-import { useRouter } from 'expo-router';
+import React from 'react';
+import { View, Text, StyleSheet, Pressable, Platform } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
-import * as SplashScreen from 'expo-splash-screen';
+import { useRouter } from 'expo-router';
+import Svg, { Path, Defs, LinearGradient as SvgGradient, Stop, Rect } from 'react-native-svg';
 
-SplashScreen.preventAutoHideAsync();
-
-const { width, height } = Dimensions.get('window');
-
-export default function SplashScreenComponent() {
+export default function LandingScreen() {
   const router = useRouter();
-  const fadeAnim = useRef(new Animated.Value(0)).current;
-  const scaleAnim = useRef(new Animated.Value(0.3)).current;
-  const progressAnim = useRef(new Animated.Value(0)).current;
 
-  useEffect(() => {
-    // Start animations
-    Animated.parallel([
-      Animated.timing(fadeAnim, {
-        toValue: 1,
-        duration: 1000,
-        useNativeDriver: true,
-      }),
-      Animated.spring(scaleAnim, {
-        toValue: 1,
-        friction: 4,
-        useNativeDriver: true,
-      }),
-    ]).start();
-
-    // Progress animation
-    Animated.timing(progressAnim, {
-      toValue: 1,
-      duration: 2000,
-      useNativeDriver: false,
-    }).start();
-
-    // Check authentication and navigate
-    const checkAuth = async () => {
-      try {
-        const SecureStore = await import('expo-secure-store');
-        const token = await SecureStore.getItemAsync('authToken');
-        
-        await new Promise(resolve => setTimeout(resolve, 2500));
-        SplashScreen.hideAsync();
-        
-        if (token) {
-          router.replace('/(tabs)/dashboard');
-        } else {
-          router.replace('/(auth)/login');
-        }
-      } catch (error) {
-        console.error('Auth check failed:', error);
-        router.replace('/(auth)/login');
-      }
-    };
-
-    checkAuth();
-  }, []);
-
-  const progressWidth = progressAnim.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['0%', '100%'],
-  });
+  const handleGetStarted = () => {
+    router.push('/(auth)/login');
+  };
 
   return (
-    <LinearGradient
-      colors={['#8B78FF', '#5451D6']}
-      style={styles.container}
-    >
-      <Animated.View
-        style={[
-          styles.logoContainer,
-          {
-            opacity: fadeAnim,
-            transform: [{ scale: scaleAnim }],
-          },
-        ]}
+    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+      <LinearGradient
+        colors={['#8B78FF', '#5451D6']}
+        style={styles.gradient}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
       >
-        <Text style={styles.logoText}>📱</Text>
-        <Text style={styles.appName}>SocialFlow</Text>
-        <Text style={styles.tagline}>Manage All Your Social Media</Text>
-      </Animated.View>
+        {/* Decorative blur circles */}
+        <View style={styles.decorativeCircle1} />
+        <View style={styles.decorativeCircle2} />
 
-      <View style={styles.progressContainer}>
-        <View style={styles.progressBar}>
-          <Animated.View
-            style={[
-              styles.progressFill,
-              { width: progressWidth },
-            ]}
-          />
+        <View style={styles.content}>
+          <Text style={styles.title}>Build Brilliance</Text>
+          <Text style={styles.subtitle}>
+            Manage all your social media platforms in one place
+          </Text>
+
+          {/* Pagination indicator */}
+          <View style={styles.pagination}>
+            <Svg width="80" height="12" viewBox="0 0 80 12">
+              <Defs>
+                <SvgGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <Stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
+                  <Stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.3" />
+                </SvgGradient>
+              </Defs>
+              <Rect x="0" y="3" width="40" height="6" rx="3" fill="url(#grad)" />
+              <Rect x="48" y="3" width="12" height="6" rx="3" fill="#FFFFFF" fillOpacity="0.3" />
+              <Rect x="68" y="3" width="12" height="6" rx="3" fill="#FFFFFF" fillOpacity="0.3" />
+            </Svg>
+          </View>
+
+          <Pressable style={styles.button} onPress={handleGetStarted}>
+            <LinearGradient
+              colors={['#FFFFFF', '#F0F0F0']}
+              style={styles.buttonGradient}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+            >
+              <Text style={styles.buttonText}>Get Started</Text>
+            </LinearGradient>
+          </Pressable>
         </View>
-        <Text style={styles.loadingText}>Loading...</Text>
-      </View>
-    </LinearGradient>
+      </LinearGradient>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  gradient: {
+    flex: 1,
+    position: 'relative',
+  },
+  decorativeCircle1: {
+    position: 'absolute',
+    top: -100,
+    right: -100,
+    width: 300,
+    height: 300,
+    borderRadius: 150,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+  },
+  decorativeCircle2: {
+    position: 'absolute',
+    bottom: -150,
+    left: -120,
+    width: 400,
+    height: 400,
+    borderRadius: 200,
+    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+  },
+  content: {
+    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    padding: 24,
+    zIndex: 1,
   },
-  logoContainer: {
-    alignItems: 'center',
-    marginBottom: 100,
-  },
-  logoText: {
-    fontSize: 80,
-    marginBottom: 20,
-  },
-  appName: {
-    fontSize: 42,
-    fontWeight: '700',
+  title: {
+    fontSize: 48,
+    fontWeight: 'bold',
     color: '#FFFFFF',
-    marginBottom: 8,
+    textAlign: 'center',
+    marginBottom: 16,
+    ...(Platform.OS === 'web' && {
+      fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+    }),
   },
-  tagline: {
-    fontSize: 16,
+  subtitle: {
+    fontSize: 18,
     color: '#FFFFFF',
+    textAlign: 'center',
     opacity: 0.9,
+    marginBottom: 60,
+    maxWidth: 320,
+    lineHeight: 26,
   },
-  progressContainer: {
-    position: 'absolute',
-    bottom: 80,
-    width: width * 0.7,
+  pagination: {
+    marginBottom: 40,
+  },
+  button: {
+    width: '100%',
+    maxWidth: 280,
+    borderRadius: 12,
+    overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 8,
+  },
+  buttonGradient: {
+    paddingVertical: 16,
+    paddingHorizontal: 32,
     alignItems: 'center',
   },
-  progressBar: {
-    width: '100%',
-    height: 4,
-    backgroundColor: 'rgba(255, 255, 255, 0.3)',
-    borderRadius: 2,
-    overflow: 'hidden',
-  },
-  progressFill: {
-    height: '100%',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 2,
-  },
-  loadingText: {
-    color: '#FFFFFF',
-    marginTop: 12,
-    fontSize: 14,
-    opacity: 0.8,
+  buttonText: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#5451D6',
   },
 });

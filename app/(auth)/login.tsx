@@ -1,165 +1,100 @@
-
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  StyleSheet,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  Switch,
-  Alert,
-} from 'react-native';
-import { useRouter } from 'expo-router';
-import { LinearGradient } from 'expo-linear-gradient';
+import { View, Text, TextInput, StyleSheet, Pressable, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import * as Haptics from 'expo-haptics';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useRouter } from 'expo-router';
 
 export default function LoginScreen() {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [rememberMe, setRememberMe] = useState(false);
-  const [errors, setErrors] = useState({ email: '', password: '' });
+  const [isLogin, setIsLogin] = useState(true);
+  const [loading, setLoading] = useState(false);
 
-  const validateEmail = (text: string) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(text)) {
-      setErrors(prev => ({ ...prev, email: 'Please enter a valid email address' }));
-    } else {
-      setErrors(prev => ({ ...prev, email: '' }));
-    }
-    setEmail(text);
-  };
-
-  const validatePassword = (text: string) => {
-    if (text.length < 6) {
-      setErrors(prev => ({ ...prev, password: 'Password must be at least 6 characters' }));
-    } else {
-      setErrors(prev => ({ ...prev, password: '' }));
-    }
-    setPassword(text);
-  };
-
-  const handleLogin = async () => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    
-    if (!email || !password) {
-      Alert.alert('Error', 'Please fill in all fields');
-      return;
-    }
-
-    if (errors.email || errors.password) {
-      Alert.alert('Error', 'Please fix the errors before continuing');
-      return;
-    }
-
-    // TODO: Implement actual authentication
-    // Store credentials securely if rememberMe is enabled
-    router.replace('/(tabs)/dashboard');
-  };
-
-  const handleSocialLogin = (provider: string) => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    Alert.alert('Coming Soon', `${provider} login will be available soon`);
+  const handleAuth = async () => {
+    setLoading(true);
+    // TODO: Implement actual authentication logic
+    setTimeout(() => {
+      setLoading(false);
+      router.replace('/(tabs)/dashboard');
+    }, 1000);
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.keyboardView}
       >
-        <ScrollView contentContainerStyle={styles.scrollContent}>
+        <ScrollView contentContainerStyle={styles.scrollContent} bounces={false}>
           <View style={styles.header}>
-            <Text style={styles.title}>Welcome Back</Text>
-            <Text style={styles.subtitle}>Sign in to continue</Text>
+            <Text style={styles.title}>{isLogin ? 'Welcome Back' : 'Create Account'}</Text>
+            <Text style={styles.subtitle}>
+              {isLogin ? 'Sign in to continue' : 'Join us to manage your social media'}
+            </Text>
           </View>
 
-          <View style={styles.formContainer}>
-            <View style={styles.inputGroup}>
+          <View style={styles.form}>
+            <View style={styles.inputContainer}>
               <Text style={styles.label}>Email</Text>
               <TextInput
-                style={[styles.input, errors.email ? styles.inputError : null]}
-                placeholder="your.email@example.com"
-                placeholderTextColor="#999"
+                style={styles.input}
                 value={email}
-                onChangeText={validateEmail}
+                onChangeText={setEmail}
+                placeholder="Enter your email"
+                placeholderTextColor="#999"
                 keyboardType="email-address"
                 autoCapitalize="none"
                 autoComplete="email"
               />
-              {errors.email ? <Text style={styles.errorText}>{errors.email}</Text> : null}
             </View>
 
-            <View style={styles.inputGroup}>
+            <View style={styles.inputContainer}>
               <Text style={styles.label}>Password</Text>
               <TextInput
-                style={[styles.input, errors.password ? styles.inputError : null]}
+                style={styles.input}
+                value={password}
+                onChangeText={setPassword}
                 placeholder="Enter your password"
                 placeholderTextColor="#999"
-                value={password}
-                onChangeText={validatePassword}
                 secureTextEntry
                 autoCapitalize="none"
                 autoComplete="password"
               />
-              {errors.password ? <Text style={styles.errorText}>{errors.password}</Text> : null}
             </View>
 
-            <View style={styles.optionsRow}>
-              <View style={styles.rememberMe}>
-                <Switch
-                  value={rememberMe}
-                  onValueChange={setRememberMe}
-                  trackColor={{ false: '#DDD', true: '#8B78FF' }}
-                  thumbColor={rememberMe ? '#5451D6' : '#f4f3f4'}
-                />
-                <Text style={styles.rememberText}>Remember me</Text>
-              </View>
-              <TouchableOpacity onPress={() => Alert.alert('Reset Password', 'Password reset flow coming soon')}>
-                <Text style={styles.forgotText}>Forgot Password?</Text>
-              </TouchableOpacity>
-            </View>
+            {isLogin && (
+              <Pressable style={styles.forgotPassword}>
+                <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
+              </Pressable>
+            )}
 
-            <LinearGradient
-              colors={['#8B78FF', '#5451D6']}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={styles.buttonGradient}
+            <Pressable
+              style={styles.button}
+              onPress={handleAuth}
+              disabled={loading}
             >
-              <TouchableOpacity style={styles.loginButton} onPress={handleLogin}>
-                <Text style={styles.loginButtonText}>Sign In</Text>
-              </TouchableOpacity>
-            </LinearGradient>
+              <LinearGradient
+                colors={['#8B78FF', '#5451D6']}
+                style={styles.buttonGradient}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+              >
+                <Text style={styles.buttonText}>
+                  {loading ? 'Loading...' : isLogin ? 'Sign In' : 'Sign Up'}
+                </Text>
+              </LinearGradient>
+            </Pressable>
 
-            <View style={styles.divider}>
-              <View style={styles.dividerLine} />
-              <Text style={styles.dividerText}>OR</Text>
-              <View style={styles.dividerLine} />
-            </View>
-
-            <View style={styles.socialButtons}>
-              <TouchableOpacity
-                style={styles.socialButton}
-                onPress={() => handleSocialLogin('Google')}
-              >
-                <Text style={styles.socialButtonText}>🔍 Google</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={styles.socialButton}
-                onPress={() => handleSocialLogin('Facebook')}
-              >
-                <Text style={styles.socialButtonText}>📘 Facebook</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={styles.socialButton}
-                onPress={() => handleSocialLogin('Apple')}
-              >
-                <Text style={styles.socialButtonText}>🍎 Apple</Text>
-              </TouchableOpacity>
+            <View style={styles.switchContainer}>
+              <Text style={styles.switchText}>
+                {isLogin ? "Don't have an account? " : 'Already have an account? '}
+              </Text>
+              <Pressable onPress={() => setIsLogin(!isLogin)}>
+                <Text style={styles.switchLink}>
+                  {isLogin ? 'Sign Up' : 'Sign In'}
+                </Text>
+              </Pressable>
             </View>
           </View>
         </ScrollView>
@@ -186,104 +121,70 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 32,
-    fontWeight: '700',
-    color: '#5451D6',
+    fontWeight: 'bold',
+    color: '#1A1A1A',
     marginBottom: 8,
   },
   subtitle: {
     fontSize: 16,
     color: '#666',
   },
-  formContainer: {
+  form: {
     flex: 1,
   },
-  inputGroup: {
+  inputContainer: {
     marginBottom: 20,
   },
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#333',
+    color: '#1A1A1A',
     marginBottom: 8,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#DDD',
+    borderColor: '#E0E0E0',
     borderRadius: 12,
     padding: 16,
     fontSize: 16,
-    backgroundColor: '#F9F9F9',
+    color: '#1A1A1A',
+    backgroundColor: '#FAFAFA',
   },
-  inputError: {
-    borderColor: '#FF6B6B',
-  },
-  errorText: {
-    color: '#FF6B6B',
-    fontSize: 12,
-    marginTop: 4,
-  },
-  optionsRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+  forgotPassword: {
+    alignSelf: 'flex-end',
     marginBottom: 24,
   },
-  rememberMe: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  rememberText: {
-    marginLeft: 8,
-    color: '#666',
-    fontSize: 14,
-  },
-  forgotText: {
+  forgotPasswordText: {
     color: '#5451D6',
     fontSize: 14,
     fontWeight: '600',
   },
+  button: {
+    borderRadius: 12,
+    overflow: 'hidden',
+    marginBottom: 24,
+  },
   buttonGradient: {
-    borderRadius: 12,
-    marginBottom: 24,
-  },
-  loginButton: {
-    padding: 16,
+    paddingVertical: 16,
     alignItems: 'center',
   },
-  loginButtonText: {
-    color: '#FFFFFF',
+  buttonText: {
     fontSize: 18,
-    fontWeight: '700',
-  },
-  divider: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 24,
-  },
-  dividerLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: '#DDD',
-  },
-  dividerText: {
-    marginHorizontal: 16,
-    color: '#999',
-    fontSize: 14,
-  },
-  socialButtons: {
-    gap: 12,
-  },
-  socialButton: {
-    borderWidth: 1,
-    borderColor: '#DDD',
-    borderRadius: 12,
-    padding: 16,
-    alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-  },
-  socialButtonText: {
-    fontSize: 16,
     fontWeight: '600',
-    color: '#333',
+    color: '#FFFFFF',
+  },
+  switchContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  switchText: {
+    fontSize: 14,
+    color: '#666',
+  },
+  switchLink: {
+    fontSize: 14,
+    color: '#5451D6',
+    fontWeight: '600',
   },
 });
