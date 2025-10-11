@@ -44,19 +44,26 @@ export default function SplashScreenComponent() {
     }).start();
 
     // Check authentication and navigate
-    const timer = setTimeout(() => {
-      SplashScreen.hideAsync();
-      // TODO: Check actual auth state from secure storage
-      const isAuthenticated = false;
-      
-      if (isAuthenticated) {
-        router.replace('/(tabs)/dashboard');
-      } else {
+    const checkAuth = async () => {
+      try {
+        const SecureStore = await import('expo-secure-store');
+        const token = await SecureStore.getItemAsync('authToken');
+        
+        await new Promise(resolve => setTimeout(resolve, 2500));
+        SplashScreen.hideAsync();
+        
+        if (token) {
+          router.replace('/(tabs)/dashboard');
+        } else {
+          router.replace('/(auth)/login');
+        }
+      } catch (error) {
+        console.error('Auth check failed:', error);
         router.replace('/(auth)/login');
       }
-    }, 2500);
+    };
 
-    return () => clearTimeout(timer);
+    checkAuth();
   }, []);
 
   const progressWidth = progressAnim.interpolate({
