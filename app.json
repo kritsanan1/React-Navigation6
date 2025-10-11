@@ -1,3 +1,4 @@
+
 {
   "expo": {
     "name": "expo-on-replit",
@@ -42,8 +43,7 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
-      ],
-      "expo-web-browser"
+      ]
     ],
     "extra": {
       "router": {},
