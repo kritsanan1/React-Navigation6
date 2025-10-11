@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
+import { StatCard } from '../../src/components/dashboard/StatCard';
 
 export default function DashboardScreen() {
   return (
@@ -53,18 +53,6 @@ export default function DashboardScreen() {
   );
 }
 
-function StatCard({ title, value, icon, gradient }: { title: string; value: string; icon: any; gradient: string[] }) {
-  return (
-    <View style={styles.statCard}>
-      <LinearGradient colors={gradient} style={styles.statGradient}>
-        <Ionicons name={icon} size={28} color="#FFFFFF" />
-        <Text style={styles.statValue}>{value}</Text>
-        <Text style={styles.statTitle}>{title}</Text>
-      </LinearGradient>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -88,28 +76,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     padding: 12,
-  },
-  statCard: {
-    width: '48%',
-    margin: '1%',
-    borderRadius: 16,
-    overflow: 'hidden',
-  },
-  statGradient: {
-    padding: 20,
-    alignItems: 'center',
-  },
-  statValue: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#FFFFFF',
-    marginTop: 8,
-  },
-  statTitle: {
-    fontSize: 12,
-    color: '#FFFFFF',
-    opacity: 0.9,
-    marginTop: 4,
   },
   section: {
     backgroundColor: '#FFFFFF',
