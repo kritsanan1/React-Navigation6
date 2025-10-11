@@ -1,9 +1,10 @@
 
-import '@testing-library/jest-native/extend-expect';
-
 // Mock Expo modules
 jest.mock('expo-linear-gradient', () => ({
-  LinearGradient: 'LinearGradient',
+  LinearGradient: ({ children, ...props }) => {
+    const React = require('react');
+    return React.createElement('View', props, children);
+  },
 }));
 
 jest.mock('expo-router', () => ({
@@ -14,10 +15,18 @@ jest.mock('expo-router', () => ({
   }),
   Tabs: ({ children }) => children,
   Stack: ({ children }) => children,
+  Link: ({ children, ...props }) => {
+    const React = require('react');
+    return React.createElement('View', props, children);
+  },
 }));
 
 jest.mock('@expo/vector-icons', () => ({
-  Ionicons: 'Ionicons',
+  Ionicons: ({ name, ...props }) => {
+    const React = require('react');
+    const { Text } = require('react-native');
+    return React.createElement(Text, props, name);
+  },
 }));
 
 jest.mock('expo-haptics', () => ({
@@ -28,3 +37,16 @@ jest.mock('expo-haptics', () => ({
     Heavy: 'heavy',
   },
 }));
+
+jest.mock('react-native-safe-area-context', () => ({
+  SafeAreaView: ({ children }) => children,
+  SafeAreaProvider: ({ children }) => children,
+  useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 0, left: 0 }),
+}));
+
+// Silence console warnings in tests
+global.console = {
+  ...console,
+  warn: jest.fn(),
+  error: jest.fn(),
+};

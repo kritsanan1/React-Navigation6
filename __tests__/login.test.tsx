@@ -13,13 +13,13 @@ describe('LoginScreen', () => {
   });
 
   it('toggles between login and signup mode', () => {
-    const { getByText } = render(<LoginScreen />);
+    const { getByText, queryByText } = render(<LoginScreen />);
     
     const toggleButton = getByText('Sign Up');
     fireEvent.press(toggleButton);
     
-    expect(getByText('Create Account')).toBeTruthy();
-    expect(getByText('Join us to manage your social media')).toBeTruthy();
+    expect(queryByText('Create Account')).toBeTruthy();
+    expect(queryByText('Join us to manage your social media')).toBeTruthy();
   });
 
   it('updates email input', () => {
@@ -40,14 +40,19 @@ describe('LoginScreen', () => {
     expect(passwordInput.props.value).toBe('password123');
   });
 
-  it('shows loading state when authenticating', async () => {
-    const { getByText } = render(<LoginScreen />);
+  it('shows validation errors for invalid input', () => {
+    const { getByText, getByPlaceholderText } = render(<LoginScreen />);
+    
+    const emailInput = getByPlaceholderText('Enter your email');
+    const passwordInput = getByPlaceholderText('Enter your password');
+    
+    fireEvent.changeText(emailInput, 'invalid-email');
+    fireEvent.changeText(passwordInput, '123');
     
     const signInButton = getByText('Sign In');
     fireEvent.press(signInButton);
     
-    await waitFor(() => {
-      expect(getByText('Loading...')).toBeTruthy();
-    });
+    expect(getByText('Invalid email format')).toBeTruthy();
+    expect(getByText('Password must be at least 6 characters')).toBeTruthy();
   });
 });

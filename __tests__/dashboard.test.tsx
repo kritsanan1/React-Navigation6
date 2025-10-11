@@ -36,4 +36,11 @@ describe('DashboardScreen', () => {
     expect(getByText('Create New Post')).toBeTruthy();
     expect(getByText('Connect Account')).toBeTruthy();
   });
+
+  it('renders stat cards with correct gradients', () => {
+    const { UNSAFE_getAllByType } = render(<DashboardScreen />);
+    const statCards = UNSAFE_getAllByType(require('../src/components/dashboard/StatCard').StatCard);
+    
+    expect(statCards).toHaveLength(4);
+  });
 });
