@@ -73,12 +73,4 @@ expertMode = true
 
 [[ports]]
 localPort = 5000
-externalPort = 5000
-
-[[ports]]
-localPort = 8081
 externalPort = 80
-
-[[ports]]
-localPort = 35699
-externalPort = 3000
