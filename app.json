@@ -33,7 +33,6 @@
     },
     "jsEngine": "hermes",
     "plugins": [
-      "@react-native/babel-preset",
       "expo-router",
       [
         "expo-splash-screen",
