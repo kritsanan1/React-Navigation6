@@ -1,0 +1,131 @@
+You are a senior React Native developer tasked with building a comprehensive social media management mobile application. Using Expo SDK 54 and TypeScript, create a production-ready app with the following specifications:
+
+**PROJECT SETUP:**
+- Initialize with Expo SDK 54 and TypeScript
+- Configure React Navigation 6 for navigation
+- Set up state management using Redux Toolkit or Zustand
+- Implement a consistent design system using React Native Paper or NativeBase
+- Ensure WCAG 2.1 accessibility compliance
+
+**CORE COMPONENTS TO DEVELOP:**
+
+**1. Splash Screen (`SplashScreen.tsx`)**
+- Animated app logo with fade-in/scale effects
+- Loading spinner with progress indicator
+- Authentication state check and automatic routing
+- Handle deep links and push notification routing
+- 2-3 second minimum display time for branding
+
+**2. Authentication Screen (`LoginScreen.tsx`)**
+- Email/password form with real-time validation
+- Social OAuth integration (Google, Facebook, Apple Sign-In)
+- Biometric authentication support (Face ID/Touch ID)
+- "Remember me" toggle with secure storage
+- Password reset flow with email verification
+- Error states with specific, actionable messages
+
+**3. Social Dashboard (`DashboardScreen.tsx`)**
+- Connected accounts overview with platform icons
+- Key metrics cards (followers, engagement, reach)
+- Interactive charts using react-native-chart-kit
+- Quick action floating buttons
+- Pull-to-refresh functionality
+- Real-time WebSocket updates for live data
+
+**4. Content Calendar (`CalendarScreen.tsx`)**
+- Month/week/day view toggle with smooth transitions
+- Drag-and-drop post scheduling using react-native-draggable
+- Visual post thumbnails with platform badges
+- Color-coded post status (draft, scheduled, published)
+- Filter modal with multi-select options
+- Swipe gestures for navigation between dates
+
+**5. Unified Inbox (`MessagesScreen.tsx`)**
+- Consolidated message list from all platforms
+- Conversation threading with message bubbles
+- Rich text editor for replies with emoji picker
+- Unread count badges and push notifications
+- Search functionality with filters
+- Auto-refresh every 30 seconds
+
+**6. Comment Management (`CommentsScreen.tsx`)**
+- Tabbed interface by platform
+- Bulk selection with action bar
+- Sentiment analysis color indicators (green/yellow/red)
+- Quick reply templates
+- Moderation actions (approve/hide/delete)
+- Infinite scroll with pagination
+
+**7. Post Creation (`CreatePostScreen.tsx`)**
+- Multi-step wizard interface
+- Image/video picker with cropping tools
+- Platform-specific character limits and validation
+- Hashtag autocomplete and trending suggestions
+- Preview mode for each selected platform
+- Schedule picker with timezone support
+
+**8. Social Account Connection (`ConnectAccountsScreen.tsx`)**
+- Platform cards with connection status
+- OAuth flow handling with proper error states
+- Token refresh mechanism
+- Permission scope display and management
+- Disconnect confirmation modals
+- Connection health indicators
+
+**9. Payment Integration (`PaymentScreen.tsx`)**
+- Stripe Elements integration for card input
+- Apple Pay and Google Pay support
+- Payment method management
+- 3D Secure authentication handling
+- Receipt generation and email delivery
+- PCI DSS compliant implementation
+
+**10. Subscription Management (`SubscriptionScreen.tsx`)**
+- Plan comparison table with feature highlights
+- Usage meters with visual progress bars
+- Billing history with downloadable invoices
+- Upgrade/downgrade flow with prorated billing
+- Cancellation flow with retention offers
+- Auto-renewal management
+
+**TECHNICAL REQUIREMENTS:**
+
+**Architecture:**
+- Implement clean architecture with separation of concerns
+- Create reusable custom hooks for API calls
+- Use TypeScript interfaces for all data models
+- Implement proper error boundaries for crash prevention
+
+**Performance:**
+- Lazy load screens using React.lazy()
+- Implement image caching with expo-image
+- Use FlatList for large data sets with proper optimization
+- Implement proper memory management for media uploads
+
+**Security:**
+- Store sensitive data using expo-secure-store
+- Implement certificate pinning for API calls
+- Use proper token refresh mechanisms
+- Sanitize all user inputs
+
+**Testing:**
+- Include unit tests for utility functions
+- Integration tests for critical user flows
+- Accessibility testing with screen readers
+
+**DELIVERABLES:**
+1. Complete source code with proper folder structure
+2. README with setup instructions and architecture overview
+3. Component documentation with props and usage examples
+4. API integration documentation
+5. Deployment configuration for app stores
+
+**SUCCESS CRITERIA:**
+- All screens render without errors on iOS and Android
+- Smooth navigation with proper loading states
+- Consistent UI/UX following platform guidelines
+- Proper error handling with user-friendly messages
+- Responsive design working on tablets and phones
+- Performance metrics: <3s initial load, <1s navigation
+
+Provide clean, production-ready code with comprehensive error handling, proper TypeScript typing, and detailed inline documentation.
